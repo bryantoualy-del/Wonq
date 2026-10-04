@@ -89,6 +89,16 @@
    '<input id="sessionSpell" class="number" placeholder="Sort retenu" style="max-width:260px">',
    sessionSpellDropdown
   );
+  const semanticRibbonStyle=`<style>
+.ribbon.tone-neutral{background:linear-gradient(100deg,#34373a,#24272b 62%,#303236);border-color:#8d949a;box-shadow:0 18px 55px #000c}.ribbon.tone-neutral b{color:#e9edf0}.ribbon.tone-neutral span{color:#f2f4f5}
+.ribbon.tone-damage{background:linear-gradient(100deg,#5b2022,#351719 62%,#471b1d);border-color:#c96b6b;box-shadow:0 18px 55px #000d,0 0 24px #b84a4a24}.ribbon.tone-damage b{color:#ffd0cc}.ribbon.tone-damage span{color:#fff1ef}
+.ribbon.tone-heal{background:linear-gradient(100deg,#214236,#183029 62%,#253b31);border-color:#6ca187;box-shadow:0 18px 55px #000c,0 0 24px #5b9e8122}.ribbon.tone-heal b{color:#d1ecdf}.ribbon.tone-heal span{color:#f0fbf5}
+</style>`;
+  html=html.replace('</head>',semanticRibbonStyle+'</head>');
+  html=html.replace(
+    "function showRibbon(title,text){$('#ribbonTitle').textContent=title;$('#ribbonText').textContent=text;$('#resultBadge').classList.remove('show');$('#ribbon').classList.add('show');",
+    "function ribbonTone(title,text){const x=(String(title||'')+' '+String(text||'')).toLowerCase();if(/dégâts reçus|pv perdus|pv perdu/.test(x))return'damage';if(/soins reçus|pv récupérés/.test(x))return'heal';if(/déjà|aucun|aucune|indisponible|insuffisante|raté|échec|rien à annuler|annul/.test(x))return'neutral';return'info'}function showRibbon(title,text){const r=$('#ribbon');r.classList.remove('tone-neutral','tone-damage','tone-heal');const tone=ribbonTone(title,text);if(tone!=='info')r.classList.add('tone-'+tone);$('#ribbonTitle').textContent=title;$('#ribbonText').textContent=text;$('#resultBadge').classList.remove('show');r.classList.add('show');"
+  );
   html=html.replace('</body>','<script src="signature-icon.js?v=10"><\/script><script src="contextual-icons.js?v=5"><\/script></body>');
   document.open();document.write(html);document.close();
  }catch(e){document.body.innerHTML='<div class="boot"><div><h1>Wonq</h1><p>Impossible de charger le compagnon. Recharge la page.</p></div></div>'}
