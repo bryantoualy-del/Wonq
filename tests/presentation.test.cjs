@@ -31,6 +31,7 @@ function save(success,half){c.S.pending={kind:'save',data:{name:'Sort',save:'SAG
 r=save(false,true);check(r.damages[0].amount===13,'failed save');
 r=save(true,true);check(r.damages[0].amount===6,'rounded half damage');
 r=save(true,false);check(r.damages[0].amount===0,'successful negating save');
+c.S.pending={kind:'save',data:{name:'Moquerie cruelle',save:'SAG',dc:16,damage:{n:2,s:4,mod:5,type:'psychiques'},half:false,onSuccess:'aucun effet',onFail:'désavantage'}};c.resolveSave(false);r=calls.at(-1)[4];check(r.damages[0].amount===11&&r.damages[0].dice.join(',')==='3,3,5'&&r.damages[0].formula.includes('1d6 focaliseur')&&r.damages[0].bonus===undefined,'actual focalizer dice included once');
 c.S.pending={kind:'save',data:{name:'Suggestion',save:'SAG',onSuccess:'aucun effet',onFail:'suggestion suivie'}};c.resolveSave(false);check(calls.at(-1)[4].outcomes[0].verdict.includes('Échoué'),'save without damage');
 c.castDirect({name:'Mot de guérison',cost:'bonus',heal:{n:1,s:4,mod:5},base:1},2);r=calls.at(-1)[4];check(r.heals[0].amount===15&&r.heals[0].dice.length===3&&c.S.hp===59,'healing + focus, no automatic own HP');
 c.damageWonq(10);r=calls.at(-1)[4];check(c.S.hp===52&&c.S.thp===0&&r.damages[0].amount===10&&r.damages[0].detail.includes('7 PV perdus'),'incoming damage + temp HP');

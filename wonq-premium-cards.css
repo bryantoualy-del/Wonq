@@ -6,15 +6,16 @@
 #spellGroups.wonq-illustrated-catalogue .spell-grid{display:contents!important}
 #spellGroups.wonq-illustrated-catalogue .spell-level>h2{display:none}
 #spellGroups .spell.wonq-illustrated{
- display:flex;flex-direction:column;gap:7px;min-width:0;height:100%;
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,30%);grid-template-rows:auto minmax(30px,1fr) auto;gap:7px;min-width:0;height:100%;
  padding:10px 11px!important;
  background:radial-gradient(ellipse at 2% 0%,color-mix(in srgb,var(--spell-accent) 15%,transparent),transparent 65%),linear-gradient(145deg,#27232b,#111517);
  border:1px solid color-mix(in srgb,var(--spell-accent) 37%,#333037);border-radius:12px;
  box-shadow:inset 0 1px 0 #ffffff09,0 5px 16px #0003;
 }
+.wonq-illustrated .wonq-spell-heading,.wonq-illustrated>.meta{grid-column:1/-1}
 .wonq-spell-heading,.wonq-quick-heading{display:flex;align-items:center;gap:10px;min-width:0}
 .wonq-spell-art{
- position:relative;display:grid;place-items:center;flex:0 0 62px;width:62px;height:62px;border-radius:12px;overflow:hidden;
+ position:relative;display:grid;place-items:center;flex:0 0 60px;width:60px;height:60px;border-radius:12px;overflow:hidden;
  border:1px solid color-mix(in srgb,var(--spell-accent) 80%,#34333a);
  background:radial-gradient(circle,color-mix(in srgb,var(--spell-accent) 35%,#17141e),#151019 78%);
  box-shadow:0 0 13px color-mix(in srgb,var(--spell-accent) 22%,transparent),inset 0 0 10px #0005;
@@ -27,9 +28,12 @@
 .wonq-spell-level{border:1px solid #9a8052;background:#2c251e;color:#f4d18c;font-weight:800;font-size:.67rem;padding:2px 6px;border-radius:5px}
 #spellGroups .wonq-spell-meta .eyebrow{font-size:.64rem;letter-spacing:.02em;line-height:1.2;color:#d9c9b3}
 #spellGroups .wonq-illustrated .meta{flex:1;line-height:1.35;min-height:2.4em}
-#spellGroups .wonq-illustrated .spell-doc{margin-top:0;padding:4px 0 0}
+#spellGroups .wonq-illustrated .spell-doc{grid-column:1;margin:0;padding:0;border-top:0;min-width:0}
+#spellGroups .wonq-illustrated:has(.spell-doc[open]) .spell-doc{grid-column:1/-1;border-top:1px solid #3a323a;padding-top:5px}
+#spellGroups .wonq-illustrated:has(.spell-doc[open]) .spellCast{grid-column:1/-1}
+#spellGroups .wonq-illustrated:not(:has(.spell-doc)) .spellCast{grid-column:1/-1}
 #spellGroups .wonq-illustrated .spell-doc summary{min-height:44px}
-#spellGroups .wonq-illustrated .spellCast{min-height:44px;width:100%;margin-top:auto;color:#f6ead5;font-weight:850;border-color:color-mix(in srgb,var(--spell-accent) 56%,#423849);background:linear-gradient(135deg,color-mix(in srgb,var(--spell-accent) 23%,#231e27),#27202b)}
+#spellGroups .wonq-illustrated .spellCast{grid-column:2;min-height:44px;width:100%;margin:0;align-self:end;color:#f6ead5;font-weight:850;border-color:color-mix(in srgb,var(--spell-accent) 56%,#423849);background:linear-gradient(135deg,color-mix(in srgb,var(--spell-accent) 23%,#231e27),#27202b)}
 .wonq-quick-heading .wonq-spell-art{width:46px;height:46px;flex-basis:46px;border-radius:9px}
 .wonq-quick-heading h2{margin:0!important}
 .wonq-quick-heading{margin:4px 0 7px}

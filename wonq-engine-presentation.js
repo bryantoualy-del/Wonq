@@ -34,7 +34,7 @@ const edits = [
   ],
   [
     "S.turnDamage+=amount}text+=' · '+(success?d.onSuccess:d.onFail);record(d.name,text,success&&amount===0?'spirit':d.fx||'psychic')}",
-    "S.turnDamage+=amount;damages=[{type:d.damage.type,amount,dice:roll.rolls,formula:d.damage.n+'d'+d.damage.s,bonus:d.damage.mod||0,detail:'JdS '+d.save+' DD '+(d.dc||16)+' · '+(success?(d.half?'réussi · moitié':'réussi · aucun dégât'):'échoué')+' · '+(success?d.onSuccess:d.onFail)}]}text+=' · '+(success?d.onSuccess:d.onFail);record(d.name,text,success&&amount===0?'spirit':d.fx||'psychic',undefined,damages.length?{damages}:{outcomes:[{target:'JdS '+d.save+' · DD '+(d.dc||16),verdict:(success?'Réussi':'Échoué')+' · '+(success?d.onSuccess:d.onFail)}]})}"
+    "S.turnDamage+=amount;const focalizer=d.name==='Moquerie cruelle'||d.name.startsWith('Murmures dissonants');damages=[{type:d.damage.type,amount,dice:focalizer?[...roll.rolls,d.damage.mod]:roll.rolls,formula:d.damage.n+'d'+d.damage.s+(focalizer?' + 1d6 focaliseur':''),bonus:focalizer?undefined:d.damage.mod||0,detail:'JdS '+d.save+' DD '+(d.dc||16)+' · '+(success?(d.half?'réussi · moitié':'réussi · aucun dégât'):'échoué')+' · '+(success?d.onSuccess:d.onFail)}]}text+=' · '+(success?d.onSuccess:d.onFail);record(d.name,text,success&&amount===0?'spirit':d.fx||'psychic',undefined,damages.length?{damages}:{outcomes:[{target:'JdS '+d.save+' · DD '+(d.dc||16),verdict:(success?'Réussi':'Échoué')+' · '+(success?d.onSuccess:d.onFail)}]})}"
   ],
   [
     "record(spell.name,text,'heal');return",
