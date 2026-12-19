@@ -16,7 +16,7 @@
 .app .hp-tools button,.app .nav button,.app #dissonantButtons button,.app #healingButtons button { min-height:44px!important; min-width:44px; }
 .app .turnbar button { min-height:44px; }
 .app #slotDots.slot-pills > .row { overflow:visible; }
-.app #slotDots.slot-pills > .row > button { min-height:44px; min-width:44px; }
+.app #slotDots.slot-pills .slot-controls > .slot-adjust { width:44px; min-height:44px; min-width:44px; flex:0 0 44px; }
 @media (min-width:900px) and (max-width:1480px) and (orientation:landscape) {
   .app{padding:10px 12px 40px;}
   .app .top{grid-template-columns:minmax(0,30%) minmax(0,1fr)!important;gap:8px!important;}
