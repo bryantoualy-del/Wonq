@@ -18,6 +18,127 @@
 <div class="boot"><div><div class="sig">◌</div><h1>Wonq</h1><p>Ouverture du registre des absents…</p></div></div>
 <script src="wonq-engine-presentation.js?v=2"></script>
 <script>
+function installSheetGrimoire() {
+ const newSpells = [
+  {name:'Assistance',level:0,cost:'action',concentration:true,source:'assistance',effect:'Collège des Esprits · 18 m · pendant 1 min, un allié consentant ajoute 1d4 à un test de caractéristique, puis le sort prend fin.'},
+  {name:'Main de mage',level:0,cost:'action',source:'main-de-mage',effect:'9 m · 1 min · main spectrale pouvant manipuler des objets de 5 kg maximum. Une action permet de la contrôler.'},
+  {name:'Illusion mineure',level:0,cost:'action',source:'illusion-mineure',effect:'9 m · 1 min · crée un son ou l’image fixe d’un objet dans un cube de 1,50 m. Investigation DD 16 pour déceler l’illusion.'},
+  {name:'Moquerie cruelle',level:0,cost:'action',source:'moquerie-cruelle',effect:'18 m · JdS SAG DD 16 · dégâts psychiques et désavantage à la prochaine attaque sur échec.'},
+  {name:'Mot de guérison',level:1,cost:'bonus',source:'mot-de-guerison',effect:'18 m · soigne 1d4 + 5 au N1, +1d4 par niveau supérieur et +1d6 via la Longue Mémoire.'},
+  {name:'Murmures dissonants',level:1,cost:'action',source:'murmures-dissonants',effect:'18 m · JdS SAG DD 16 · dégâts psychiques et fuite en réaction sur échec, moitié des dégâts sur réussite.'},
+  {name:'Injonction',level:1,cost:'action',source:'injonction',effect:'Faveur des fées · JdS SAG DD 16 · ordre d’un mot · 1 lancement gratuit par repos long.'},
+  {name:'Aide',level:2,cost:'action',source:'aide',effect:'9 m · 8 h · jusqu’à 3 créatures gagnent des PV actuels et maximum. +5 au N2, +10 au N3, +15 au N4.'},
+  {name:'Foulée brumeuse',level:2,cost:'bonus',source:'foulee-brumeuse',effect:'Faveur des fées · téléportation de 9 m · 1 lancement gratuit par repos long.'},
+  {name:'Lenteur',level:3,cost:'action',concentration:true,source:'lenteur',effect:'36 m · 1 min · jusqu’à 6 cibles dans un cube de 12 m. JdS SAG DD 16 par cible, répété en fin de tour. Sur échec : vitesse divisée par deux, −2 CA et JdS DEX, aucune réaction, action ou bonus et une attaque maximum.'},
+  {name:'Image majeure',level:3,cost:'action',concentration:true,source:'image-majeure',effect:'36 m · 10 min · illusion multisensorielle dans un cube de 6 m. Investigation DD 16 pour la déceler.'},
+  {name:'Chute de plume',level:1,cost:'reaction',charges:1,source:'chute-de-plume',effect:'18 m · jusqu’à 5 créatures en train de tomber. Chute ralentie pendant 1 min et réception sans dégâts si elles atterrissent pendant le sort.'},
+  {name:'Bourrasque',level:2,cost:'action',charges:2,concentration:true,source:'bourrasque',effect:'Ligne de 18 × 3 m · 1 min · JdS FOR DD 16 au début du tour dans la ligne ou repousse de 4,50 m. Progression contre le vent ralentie, réorientation par action bonus.'}
+ ];
+ spells.push(...newSpells);
+ buildSpells();
+
+ const catalogue = $('#spellGroups');
+ const staffSection = document.createElement('section');
+ staffSection.className = 'spell-level';
+ staffSection.innerHTML = '<h2>Bâton du Vagabond Gris</h2><p class="meta" id="staffChargeCount" aria-live="polite"></p><div class="spell-grid"></div>';
+ const staffGrid = staffSection.querySelector('.spell-grid');
+ const extraSection = document.createElement('details');
+ extraSection.className = 'spell-level';
+ extraSection.innerHTML = '<summary>Autres sorts déjà présents dans le Companion</summary><div class="spell-grid"></div>';
+ const extras = new Set(['Détection de la magie','Suggestion','Restauration partielle']);
+
+ function castStaff(spell) {
+  if (S.staffCharges < spell.charges) {
+   record(spell.name,'Charges du bâton insuffisantes.','fail');
+   return;
+  }
+  const before = beginTransaction();
+  if (!spendE(spell.cost) || (spell.concentration && !setConcentration(spell.name,before))) {
+   undoStack.pop();
+   return;
+  }
+  S.staffCharges -= spell.charges;
+  record(spell.name,spell.effect+' · '+S.staffCharges+'/3 charges restantes.','spirit');
+ }
+
+ function bindChoices(card, choices) {
+  const original = card.querySelector('.spellCast');
+  const row = document.createElement('div');
+  row.className = 'row';
+  original.before(row);
+  const level = original.dataset.level;
+  original.remove();
+  for (const [label,handler] of choices) {
+   const button = document.createElement('button');
+   button.type = 'button';
+   button.className = 'ability spellCast';
+   button.dataset.level = level;
+   button.textContent = label;
+   button.onclick = handler;
+   row.append(button);
+  }
+ }
+
+ const routes = {
+  'Moquerie cruelle': [['Lancer',() => $('#mockery').click()]],
+  'Mot de guérison': [...$('#healingButtons').children].map(button => [button.textContent,() => button.click()]),
+  'Murmures dissonants': [...$('#dissonantButtons').children].map(button => [button.textContent,() => button.click()]),
+  'Foulée brumeuse': [['Gratuit',() => $('#mistyFree').click()],['Emplacement N2',() => $('#mistySlot').click()]]
+ };
+
+ for (const card of catalogue.querySelectorAll('.spell')) {
+  const name = card.querySelector('h3').textContent;
+  if (extras.has(name)) extraSection.querySelector('.spell-grid').append(card);
+  const spell = newSpells.find(entry => entry.name === name);
+  if (!spell) continue;
+
+  const meta = card.querySelector('.meta');
+  const eyebrow = card.querySelector('.eyebrow');
+  eyebrow.textContent = {action:'Action',bonus:'Action bonus',reaction:'Réaction'}[spell.cost]
+   + (spell.concentration ? ' · concentration' : '')
+   + (spell.charges ? ' · '+spell.charges+' charge(s)' : '');
+  const source = document.createElement('a');
+  source.className = 'spell-doc-source';
+  source.href = 'https://www.aidedd.org/dnd/sorts.php?vf='+spell.source;
+  source.target = '_blank';
+  source.rel = 'noopener noreferrer';
+  source.textContent = 'Source AideDD ↗';
+  meta.append(document.createElement('br'),source);
+
+  if (routes[name]) bindChoices(card,routes[name]);
+  if (name === 'Injonction') {
+   const words = $('#commandWord').cloneNode(true);
+   words.id = 'grimoireCommandWord';
+   words.setAttribute('aria-label','Ordre de l’injonction');
+   meta.after(words);
+   bindChoices(card,[['Gratuit',() => launchCommand('#commandFree')],['Emplacement N1',() => launchCommand('#commandSlot')]]);
+   function launchCommand(button) {
+    $('#commandWord').value = words.value;
+    $(button).click();
+   }
+  }
+  if (name === 'Aide') {
+   bindChoices(card,[2,3,4].map(level => ['N'+level,() => {
+    const bonus = 5*(level-1);
+    castDirect({...spell,effect:'Jusqu’à 3 créatures à 9 m : +'+bonus+' PV actuels et maximum pendant 8 h.'},level);
+   }]));
+  }
+  if (spell.charges) {
+   staffGrid.append(card);
+   card.querySelector('.spellCast').onclick = () => castStaff(spell);
+  }
+ }
+ catalogue.append(staffSection,extraSection);
+ $('#dawn').onclick = () => {
+  snapshot();
+  const memory = S.memory;
+  const staff = S.staffCharges;
+  S.memory = Math.min(5,memory+die(4)+1);
+  S.staffCharges = Math.min(3,staff+die(3));
+  record('Aube','Longue Mémoire : +'+(S.memory-memory)+' · '+S.memory+'/5. Bâton : +'+(S.staffCharges-staff)+' · '+S.staffCharges+'/3.','rest');
+ };
+}
+
 (async()=>{
  try{
   const base='https://raw.githubusercontent.com/bryantoualy-del/Wonq/689201c0a472ebd806183b1747d3d1e481ad30ea/index.html';
@@ -112,6 +233,18 @@
   const engineEnd = html.lastIndexOf('})();');
   html = html.slice(0,engineEnd) + restPopupCode + restHandlers + html.slice(engineEnd);
   html=window.WonqEnginePresentation.patch(html);
+  const grimoirePatches = [
+   ['commandFree:1,memory:5,slots:', 'commandFree:1,memory:5,staffCharges:3,slots:'],
+   ['function render(){S=normalize(S);', "function render(){S=normalize(S);const staffCount=$('#staffChargeCount');if(staffCount)staffCount.textContent=S.staffCharges+'/3 charges · récupère 1d3 à l’aube';"],
+   ['buildSpells();initQuick();bind();render();', 'initQuick();bind();installSheetGrimoire();render();']
+  ];
+  for (const [before, after] of grimoirePatches) {
+   if (!html.includes(before)) throw new Error('Moteur du grimoire incompatible');
+   html=html.replace(before,after);
+  }
+  html=html.replace('initQuick();bind();installSheetGrimoire();render();', () =>
+   installSheetGrimoire.toString()+'\ninitQuick();bind();installSheetGrimoire();render();'
+  );
   html=html.replace('</body>','<script src="signature-icon.js?v=11"><\/script><script src="contextual-icons.js?v=5"><\/script><script src="wonq-grimoire.js?v=1"><\/script></body>');
   document.open();document.write(html);document.close();
  }catch(e){document.body.innerHTML='<div class="boot"><div><h1>Wonq</h1><p>Impossible de charger le compagnon. Recharge la page.</p></div></div>'}
