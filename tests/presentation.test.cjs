@@ -12,7 +12,7 @@ const code=[...loader.matchAll(/<script>([\s\S]*?)<\/script>/g)][0][1];
 await vm.runInNewContext(code,ctx);
 assert.ok(html.includes('wonqShowStructured'),ctx.document.body.innerHTML||'Boot failed');
 for(const m of html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g))if(m[1].trim())new vm.Script(m[1]);
-assert.ok(html.includes('wonq-grimoire.js?v=1'));
+assert.match(html,/wonq-grimoire\.js\?v=\d+/);
 assert.ok(html.includes('companion-result-card.js?v=1'));
 assert.ok(html.includes('sources:[]'));
 assert.ok(html.includes('wonqRecordBase(title,text,type,fxType,structured)'));

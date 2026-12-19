@@ -47,6 +47,33 @@ style.textContent=`
 @keyframes wonqShockwave{0%{opacity:0;transform:translate(-50%,-50%) scale(.18)}24%{opacity:.92}100%{opacity:0;transform:translate(-50%,-50%) scale(var(--scale,7))}}
 @keyframes wonqDarkFall{0%{opacity:0}12%{opacity:.88}30%{opacity:.18}72%{opacity:.42}100%{opacity:0}}
 @keyframes wonqAvatarCine{0%{opacity:0;filter:blur(10px) drop-shadow(0 0 12px #8ebfb6)}28%{opacity:.72;filter:blur(1px) drop-shadow(0 0 28px #8ebfb6)}72%{opacity:.42}100%{opacity:0;transform:translate(-50%,-66%) scale(1.07);filter:blur(6px) drop-shadow(0 0 38px #8ebfb6)}}
+
+/* Les sorts utilitaires jouent une seule scène légère après leur résolution. */
+.fx.wonq-cinematic.book-spell{background:none!important;pointer-events:none}
+.fx.wonq-cinematic.book-spell .fx-layer{background:radial-gradient(ellipse at 50% 56%,#10141c56,transparent 36%)}
+.fx.wonq-cinematic.book-spell .fx-label{color:var(--book-fx);text-shadow:0 0 15px #101016,0 0 22px currentColor;animation:wonqBookCaption 1s ease-out both}
+.fx.wonq-cinematic .book-mark{
+ position:absolute;left:var(--x,50%);top:var(--y,55%);width:var(--s,110px);height:var(--h,var(--s,110px));
+ color:var(--book-fx);opacity:0;box-shadow:0 0 19px color-mix(in srgb,currentColor 45%,transparent);
+ animation:wonqBookMark 980ms ease-out var(--delay,0ms) both;
+}
+.fx.wonq-cinematic .book-mark.halo{border:1px solid currentColor;border-radius:50%;background:radial-gradient(ellipse,transparent 23%,#a7d4be33 71%,transparent 73%)}
+.fx.wonq-cinematic .book-mark.prism{border:1px solid currentColor;border-radius:8%;background:linear-gradient(125deg,#d9bcf229,transparent 60%);--rot:29deg}
+.fx.wonq-cinematic .book-mark.ember{border-radius:80% 34% 64% 38%;background:radial-gradient(ellipse at 50% 80%,#fff5cd,currentColor 32%,transparent 76%);--dy:-90px;--rot:16deg}
+.fx.wonq-cinematic .book-mark.trail{border-radius:45% 45% 42% 42%;background:radial-gradient(ellipse,#d8f6ddbb,transparent 62%);--dx:70px;--dy:-75px;--rot:25deg}
+.fx.wonq-cinematic .book-mark.dial{border:1px dashed currentColor;border-radius:50%;background:conic-gradient(transparent 8%,#ccbce838 23%,transparent 28%);--rot:-48deg}
+.fx.wonq-cinematic .book-mark.plume{border-radius:90% 15% 92% 17%;background:linear-gradient(128deg,transparent 25%,#ebefdb70 51%,transparent 79%);--dx:-55px;--dy:105px;--rot:-36deg}
+.fx.wonq-cinematic .book-mark.gust{border-top:2px solid currentColor;border-radius:50%;--dx:140px;--dy:-14px;--rot:-9deg}
+@keyframes wonqBookMark{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+ 24%{opacity:.68}
+ 100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) rotate(var(--rot,0deg)) scale(1.13)}
+}
+@keyframes wonqBookCaption{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.96)}
+ 24%,52%{opacity:.88}
+ 100%{opacity:0;transform:translate(-50%,-57%) scale(1.02)}
+}
 @media(max-width:767px){.fx.wonq-cinematic .tale-avatar-cine{width:min(76vw,360px);height:min(76vw,360px)}.fx.wonq-cinematic .outline{width:58vw;height:48vh}.fx.wonq-cinematic .face{filter:blur(.2px) drop-shadow(0 0 12px #8fc7be55)}}
 `;
 document.head.appendChild(style);
@@ -97,6 +124,52 @@ const sceneFor=(type,label='')=>{
  return type||'spirit';
 };
 
+const bookMark=(root,shape,x,y,width,height,delay=0)=>{
+ root.appendChild(node('book-mark '+shape,`--x:${x}%;--y:${y}%;--s:${width}px;--h:${height}px;--delay:${delay}ms`));
+};
+const bookScenes={
+ assistance:['#a9d8bf',(root)=>{
+  bookMark(root,'halo',50,57,85,85);
+  bookMark(root,'halo',50,57,145,145,110);
+  addWords(root,['✧'],'#e2d2a3');
+ }],
+ 'main de mage':['#a7d6c6',(root)=>{
+  bookMark(root,'halo',50,62,107,48);
+  addHands(root,3);
+  addMist(root,3);
+ }],
+ 'illusion mineure':['#bda7df',(root)=>{
+  bookMark(root,'prism',50,57,65,65);
+  bookMark(root,'prism',55,63,46,46,130);
+ }],
+ aide:['#e4ca8f',(root)=>{
+  [44,50,56].forEach((x,i)=>bookMark(root,'ember',x,65,40,90,i*80));
+  bookMark(root,'halo',50,68,181,54);
+ }],
+ 'foulée brumeuse':['#9adcc9',(root)=>{
+  bookMark(root,'trail',42,68,68,42);
+  bookMark(root,'trail',56,62,58,40,95);
+  bookMark(root,'halo',59,57,115,54,130);
+ }],
+ lenteur:['#c9b2de',(root)=>{
+  bookMark(root,'dial',50,56,108,108);
+  bookMark(root,'dial',50,56,158,158,75);
+  bookMark(root,'dial',50,56,197,197,150);
+ }],
+ 'image majeure':['#c9b2eb',(root)=>{
+  bookMark(root,'prism',50,57,146,134);
+  addSpecters(root,3);
+  addMist(root,4);
+ }],
+ 'chute de plume':['#e2e8d0',(root)=>{
+  [47,52,55].forEach((x,i)=>bookMark(root,'plume',x,45+i*6,32,82,i*70));
+ }],
+ bourrasque:['#a0d8d1',(root)=>{
+  [45,52,59].forEach((y,i)=>bookMark(root,'gust',43,y,160+i*26,28,i*65));
+  addMist(root,4);
+ }]
+};
+
 const taleNames={1:'LA BÊTE',2:'LE GUERRIER',3:'LES AMIS',4:'LE FUYARD',5:'LE VENGEUR',6:'LE HÉROS',7:'LA FÉE',8:'SOMBRE ESPRIT'};
 const labels={dissonant:'ILS PARLENT',mockery:'RIRE DES ABSENTS',healing:'SOUFFLE VITAL',inspiration:'LE RÉCIT CONTINUE',faerie:'RÉVÉLÉ',suggestion:'ÉCOUTE',command:'INJONCTION',hypnotic:'FASCINATION',invis:'EFFACEMENT','greater-invis':'HORS DE VUE',door:'PASSAGE',dispel:'DISSIPÉ',detect:'AURA PERÇUE',restore:'PURIFIÉ',draw:'UN ABSENT PARLE',voices:'DEUX VOIX',cortege:'LE CORTÈGE',spirit:'ESPRITS',crit:'CRITIQUE',impact:'IMPACT'};
 
@@ -104,6 +177,17 @@ playFX=function(type,label){
  if(type==='fail'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const {f,box,label:labelEl}=fxRoot();if(!f||!box)return;
  const scene=sceneFor(type,label),root=layer();box.innerHTML='';box.appendChild(root);
+ const bookScene=bookScenes[label?.toLowerCase()];
+ if(bookScene){
+  const [color,draw]=bookScene;
+  f.style.setProperty('--book-fx',color);
+  draw(root);
+  labelEl.textContent=label;
+  f.className='fx wonq-cinematic book-spell play';
+  clearTimeout(window.__wonqFxTimer);
+  window.__wonqFxTimer=setTimeout(()=>{f.className='fx';box.replaceChildren()},1150);
+  return;
+ }
  let theme='fx-register',duration=1750,shown=labels[scene]||label||'ESPRITS';
  if(/^tale[1-8]$/.test(scene)){const n=+scene.slice(4);shown=taleNames[n];theme=n===8?'fx-dark':'fx-register';duration=1800;addMist(root,10);avatar(root,n);
    if(n===1){addWords(root,['••','••'],'#b6d28e');slash(root,18,'#d7c276','.18s');slash(root,18,'#d7c276','.28s')}
