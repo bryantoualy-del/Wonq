@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100e12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wonq">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png?v=1">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=1">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=1">
+<link rel="manifest" href="./site.webmanifest?v=1">
 <title>Wonq — Gardien des Absents</title>
 <style>html,body{margin:0;min-height:100%;background:#090a0d;color:#f5ead8;font-family:system-ui,-apple-system,Segoe UI,sans-serif}.boot{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#69a99b35,transparent 34rem),radial-gradient(circle at 78% 70%,#a47bb43d,transparent 30rem),#090a0d}.boot div{text-align:center}.sig{font-size:54px;color:#d3a65e;text-shadow:0 0 26px #a47bb466}.boot p{color:#bdb09e}</style>
 </head>
@@ -95,7 +102,7 @@
 .ribbon.tone-damage{background:linear-gradient(100deg,#5b2022,#351719 62%,#471b1d);border-color:#c96b6b;box-shadow:0 18px 55px #000d,0 0 24px #b84a4a24}.ribbon.tone-damage b{color:#ffd0cc}.ribbon.tone-damage span{color:#fff1ef}
 .ribbon.tone-heal{background:linear-gradient(100deg,#214236,#183029 62%,#253b31);border-color:#6ca187;box-shadow:0 18px 55px #000c,0 0 24px #5b9e8122}.ribbon.tone-heal b{color:#d1ecdf}.ribbon.tone-heal span{color:#f0fbf5}
 </style>`;
-  html=html.replace('</head>',semanticRibbonStyle+'<link rel="stylesheet" href="companion-ui-polish.css?v=2"><link rel="stylesheet" href="companion-result-card.css?v=1"><link rel="stylesheet" href="wonq-premium-cards.css?v=2"><script>window.CompanionResultFocusConfig={sources:[]};<\/script><script src="rpg-visual-types.js?v=1"><\/script><script src="companion-result-card.js?v=1"><\/script></head>');
+  html=html.replace('</head>',"<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-title\" content=\"Wonq\">\n<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"default\">\n<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/icon-180.png?v=1\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/favicon-32.png?v=1\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"./assets/icon-192.png?v=1\">\n<link rel=\"manifest\" href=\"./site.webmanifest?v=1\">\n"+semanticRibbonStyle+'<link rel="stylesheet" href="companion-ui-polish.css?v=2"><link rel="stylesheet" href="companion-result-card.css?v=1"><link rel="stylesheet" href="wonq-premium-cards.css?v=2"><script>window.CompanionResultFocusConfig={sources:[]};<\/script><script src="rpg-visual-types.js?v=1"><\/script><script src="companion-result-card.js?v=1"><\/script></head>');
   html=html.replace(
     "function showRibbon(title,text){$('#ribbonTitle').textContent=title;$('#ribbonText').textContent=text;$('#resultBadge').classList.remove('show');$('#ribbon').classList.add('show');",
     "function ribbonTone(title,text){const x=(String(title||'')+' '+String(text||'')).toLowerCase();if(/dégâts reçus|pv perdus|pv perdu/.test(x))return'damage';if(/soins reçus|pv récupérés/.test(x))return'heal';if(/déjà|aucun|aucune|indisponible|insuffisante|raté|échec|rien à annuler|annul/.test(x))return'neutral';return'info'}function showRibbon(title,text){const r=$('#ribbon');r.classList.remove('tone-neutral','tone-damage','tone-heal');const tone=ribbonTone(title,text);if(tone!=='info')r.classList.add('tone-'+tone);$('#ribbonTitle').textContent=title;$('#ribbonText').textContent=text;$('#resultBadge').classList.remove('show');r.classList.add('show');"
@@ -105,7 +112,7 @@
   const engineEnd = html.lastIndexOf('})();');
   html = html.slice(0,engineEnd) + restPopupCode + restHandlers + html.slice(engineEnd);
   html=window.WonqEnginePresentation.patch(html);
-  html=html.replace('</body>','<script src="signature-icon.js?v=10"><\/script><script src="contextual-icons.js?v=5"><\/script><script src="wonq-grimoire.js?v=1"><\/script></body>');
+  html=html.replace('</body>','<script src="signature-icon.js?v=11"><\/script><script src="contextual-icons.js?v=5"><\/script><script src="wonq-grimoire.js?v=1"><\/script></body>');
   document.open();document.write(html);document.close();
  }catch(e){document.body.innerHTML='<div class="boot"><div><h1>Wonq</h1><p>Impossible de charger le compagnon. Recharge la page.</p></div></div>'}
 })();
