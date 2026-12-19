@@ -1,0 +1,47 @@
+/* Wonq, Gardien des Absents — illustrated spells and shared result focus. */
+#spellGroups.wonq-illustrated-catalogue{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:start;
+}
+#spellGroups.wonq-illustrated-catalogue .spell-level,
+#spellGroups.wonq-illustrated-catalogue .spell-grid{display:contents!important}
+#spellGroups.wonq-illustrated-catalogue .spell-level>h2{display:none}
+#spellGroups .spell.wonq-illustrated{
+ display:flex;flex-direction:column;gap:7px;min-width:0;height:100%;
+ padding:10px 11px!important;
+ background:radial-gradient(ellipse at 2% 0%,color-mix(in srgb,var(--spell-accent) 15%,transparent),transparent 65%),linear-gradient(145deg,#27232b,#111517);
+ border:1px solid color-mix(in srgb,var(--spell-accent) 37%,#333037);border-radius:12px;
+ box-shadow:inset 0 1px 0 #ffffff09,0 5px 16px #0003;
+}
+.wonq-spell-heading,.wonq-quick-heading{display:flex;align-items:center;gap:10px;min-width:0}
+.wonq-spell-art{
+ position:relative;display:grid;place-items:center;flex:0 0 62px;width:62px;height:62px;border-radius:12px;overflow:hidden;
+ border:1px solid color-mix(in srgb,var(--spell-accent) 80%,#34333a);
+ background:radial-gradient(circle,color-mix(in srgb,var(--spell-accent) 35%,#17141e),#151019 78%);
+ box-shadow:0 0 13px color-mix(in srgb,var(--spell-accent) 22%,transparent),inset 0 0 10px #0005;
+}
+.wonq-spell-art img{width:100%;height:100%;object-fit:cover;display:block}
+.wonq-spell-art.glyph-art img{width:80%;height:80%;object-fit:contain;filter:drop-shadow(0 0 7px var(--spell-accent))}
+.wonq-spell-info{min-width:0;flex:1}
+#spellGroups .wonq-spell-heading h3{margin:0 0 4px;font-size:clamp(1rem,1.35vw,1.17rem);line-height:1.13;color:#f5ead8;overflow-wrap:anywhere}
+.wonq-spell-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wonq-spell-level{border:1px solid #9a8052;background:#2c251e;color:#f4d18c;font-weight:800;font-size:.67rem;padding:2px 6px;border-radius:5px}
+#spellGroups .wonq-spell-meta .eyebrow{font-size:.64rem;letter-spacing:.02em;line-height:1.2;color:#d9c9b3}
+#spellGroups .wonq-illustrated .meta{flex:1;line-height:1.35;min-height:2.4em}
+#spellGroups .wonq-illustrated .spell-doc{margin-top:0;padding:4px 0 0}
+#spellGroups .wonq-illustrated .spell-doc summary{min-height:44px}
+#spellGroups .wonq-illustrated .spellCast{min-height:44px;width:100%;margin-top:auto;color:#f6ead5;font-weight:850;border-color:color-mix(in srgb,var(--spell-accent) 56%,#423849);background:linear-gradient(135deg,color-mix(in srgb,var(--spell-accent) 23%,#231e27),#27202b)}
+.wonq-quick-heading .wonq-spell-art{width:46px;height:46px;flex-basis:46px;border-radius:9px}
+.wonq-quick-heading h2{margin:0!important}
+.wonq-quick-heading{margin:4px 0 7px}
+#companion-result-focus{
+ --crf-line:#89759a;--crf-panel:#26212c;--crf-deep:#101719;--crf-text:#f5ead8;
+ --crf-accent:#e5b963;--crf-damage:#ffab95;--crf-heal:#97e5b6;--crf-muted:#bdb0c6;
+}
+#companion-result-focus .crf-figure.crf-typed{background:color-mix(in srgb,var(--crf-semantic) 11%,#14161d)}
+#companion-result-focus .rpg-damage-icon{width:40px;height:40px;flex-basis:40px}
+body:has(#companion-result-focus:not([hidden])) #ribbon,
+body:has(#companion-result-focus:not([hidden])) #resultBadge{visibility:hidden!important;pointer-events:none!important}
+#attackModal:not([hidden]),#saveModal:not([hidden]){z-index:10050!important}
+@media(max-width:850px){#spellGroups.wonq-illustrated-catalogue{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){#spellGroups.wonq-illustrated-catalogue{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.wonq-illustrated,.wonq-spell-art{animation:none!important;transition:none!important}}
