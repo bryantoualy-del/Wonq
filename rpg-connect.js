@@ -52,8 +52,8 @@
   function tacticalState() {
     return {
       characterId, characterName:'Wonq',
-      hp:{current:S.hp, max:59, temp:S.thp},
-      ac:13,
+      hp:{current:S.hp, max:S.mrcMax?.hp??59, temp:S.thp},
+      ac:Math.max(0,(S.baseAc??13)+(S.acBonus??0)),
       statuses:[...new Set(S.conditions)],
       concentration:!!S.concentration,
       turn:{action:!S.econ.action, bonus:!S.econ.bonus, reaction:!S.econ.reaction},
