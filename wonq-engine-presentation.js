@@ -49,8 +49,8 @@ const edits = [
     "record('Soins reçus',`${S.hp-old} PV récupérés.`,'heal',undefined,{heals:[{amount:S.hp-old}]})"
   ],
   [
-    "record('Esquive Hadozee',`Réduction de ${r} dégâts (1d6+3) · ${S.dodge}/${S.mrcMax.dodge} restantes.`,'physical')",
-    "record('Esquive Hadozee',`Réduction de ${r} dégâts (1d6+3) · ${S.dodge}/${S.mrcMax.dodge} restantes.`,'physical',undefined,{protections:[{label:'RÉDUCTION DE DÉGÂTS',amount:r}]})"
+    "record('Esquive Hadozee',`Réduction de ${r} dégâts (1d6+3) · ${S.dodge}/3 restantes.`,'physical')",
+    "record('Esquive Hadozee',`Réduction de ${r} dégâts (1d6+3) · ${S.dodge}/3 restantes.`,'physical',undefined,{protections:[{label:'RÉDUCTION DE DÉGÂTS',amount:r}]})"
   ],
   [
     "r+' dégâts de force à l’attaquant · la cible dépense sa réaction.','spirit','tale5')",
