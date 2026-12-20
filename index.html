@@ -16,7 +16,7 @@
 </head>
 <body>
 <div class="boot"><div><div class="sig">◌</div><h1>Wonq</h1><p>Ouverture du registre des absents…</p></div></div>
-<script src="wonq-engine-presentation.js?v=2"></script>
+<script src="wonq-engine-presentation.js?v=3"></script>
 <script>
 function installSheetGrimoire() {
  const newSpells = [
@@ -144,7 +144,7 @@ function installSheetGrimoire() {
 (async()=>{
  try{
   const base='pinned-base.html?v=1';
-  const [baseResponse,talesResponse,combatFxResponse,fxOverhaulResponse,socialJournalResponse,taleRegistryResponse,rpgConnectResponse,sessionJournalResponse,spellDocsResponse]=await Promise.all([fetch(base,{cache:'no-store'}),fetch('tales-aidedd.js?v=2',{cache:'no-store'}),fetch('wonq-combat-fx.js?v=5',{cache:'no-store'}),fetch('wonq-fx-overhaul.js?v=2',{cache:'no-store'}),fetch('social-journal.js?v=3',{cache:'no-store'}),fetch('tale-registry.js?v=3',{cache:'no-store'}),fetch('rpg-connect.js?v=2',{cache:'no-store'}),fetch('session-journal.js?v=7',{cache:'no-store'}),fetch('spell-docs.js?v=1',{cache:'no-store'})]);
+  const [baseResponse,talesResponse,combatFxResponse,fxOverhaulResponse,socialJournalResponse,taleRegistryResponse,rpgConnectResponse,sessionJournalResponse,spellDocsResponse]=await Promise.all([fetch(base,{cache:'no-store'}),fetch('tales-aidedd.js?v=2',{cache:'no-store'}),fetch('wonq-combat-fx.js?v=5',{cache:'no-store'}),fetch('wonq-fx-overhaul.js?v=2',{cache:'no-store'}),fetch('social-journal.js?v=3',{cache:'no-store'}),fetch('tale-registry.js?v=3',{cache:'no-store'}),fetch('rpg-connect.js?v=3',{cache:'no-store'}),fetch('session-journal.js?v=7',{cache:'no-store'}),fetch('spell-docs.js?v=1',{cache:'no-store'})]);
   let html=await baseResponse.text();
   const talesCode=await talesResponse.text();
   const combatFxCode=await combatFxResponse.text();
@@ -249,9 +249,9 @@ function installSheetGrimoire() {
   );
   const mrcResponse=await fetch('wonq-mrc.js?v=1',{cache:'no-store'});const mrcCode=await mrcResponse.text();const mrcEnd=html.lastIndexOf('})();');html=html.slice(0,mrcEnd)+mrcCode+html.slice(mrcEnd);
   html=html.replace('</head>','<link rel="stylesheet" href="wonq-mrc.css?v=1"><script src="mrc-core.js?v=1"><\/script></head>');
-  html=html.replace('</body>','<script src="signature-icon.js?v=11"><\/script><script src="contextual-icons.js?v=5"><\/script><script src="wonq-grimoire.js?v=2"><\/script></body>');
+  html=html.replace('</body>','<script src="signature-icon.js?v=11"><\/script><script src="contextual-icons.js?v=5"><\/script><script src="wonq-grimoire.js?v=3"><\/script></body>');
   document.open();document.write(html);document.close();
- }catch(e){document.body.innerHTML='<div class="boot"><div><h1>Wonq</h1><p>Impossible de charger le compagnon. Recharge la page.</p></div></div>'}
+ }catch(e){console.error("Wonq boot",e);document.body.innerHTML='<div class="boot"><div><h1>Wonq</h1><p>Impossible de charger le compagnon. Recharge la page.</p></div></div>'}
 })();
 </script>
 </body>
