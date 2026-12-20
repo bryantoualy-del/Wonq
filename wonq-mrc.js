@@ -64,7 +64,7 @@ function override(name){return S.mrcBook[nativeId(name)]}
 function refreshBook(){
  book.replaceChildren();
  for(const [name,card] of nativeCards){
-  const o=override(name);card.hidden=!!o;
+  const o=override(name);card.dataset.mrcDisabled=o?'true':'false';if(!window.WonqNativeBookFilter)card.hidden=!!o;
   if(!o){const s=nativeSpells.get(name)||{level:0},r=el('div',undefined,'mrc-row');
    r.append(el('b',name),el('span','N'+s.level,'meta'),button('Modifier',()=>editSpell(nativeId(name),{name,level:s.level,effect:s.effect||s.summary||'',cost:s.cost||'',concentration:s.concentration?'Oui':'Non',source:s.source||''})),button('Retirer',()=>{if(confirm('Retirer '+name+' du grimoire et des raccourcis ? Une concentration déjà active reste inchangée.'))commit(d=>{d.mrcBook[nativeId(name)]={removed:true,name}})}));book.append(r);
   }
@@ -76,6 +76,7 @@ function refreshBook(){
   else{r.append(el('b',s.name+' · N'+s.level),el('span',[s.cost,s.school,s.range,s.components,s.duration,s.targets,s.concentration,s.effect,s.notes,s.source].filter(Boolean).join(' · '),'meta'),button('Modifier',()=>editSpell(id,s)),button('Retirer',()=>{if(confirm('Retirer cette entrée ?'))commit(d=>{if(id.startsWith('native:'))d.mrcBook[id]={removed:true,name:id.slice(7)};else delete d.mrcBook[id]})}));if(id.startsWith('native:'))r.append(button('Restaurer la fiche native',()=>commit(d=>{delete d.mrcBook[id]})))}
   book.append(r);
  }
+ window.WonqNativeBookFilter?.();
  book.append(button('Ajouter un sort',()=>editSpell('custom:'+Date.now(),{name:'',level:0,effect:'',cost:'',source:''})));
  for(const [name,ids] of Object.entries({'Murmures dissonants':['dissonantButtons'],'Moquerie cruelle':['mockery'],'Mot de guérison':['healingButtons'],'Injonction':['commandFree','commandSlot'],'Foulée brumeuse':['quickMisty','mistyFree','mistySlot']})){
   for(const id of ids){const n=document.getElementById(id);if(n)n.hidden=!!override(name);}

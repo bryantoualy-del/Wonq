@@ -33,5 +33,6 @@ const before=state(),beforeUndo=storage.getItem('wonq-companion-v1-undo');storag
 assert.equal(run("window.WonqMRC.delta('insp',1)"),false);assert.deepEqual(state(),before);assert.equal(storage.getItem('wonq-companion-v1-undo'),beforeUndo);storage.fail=null;
 run('undo()');assert.equal(state().slots[9],0);run('undoStack=[];undo()');assert.equal(run('nativeUndoCalls'),1);
 const persisted=JSON.parse(storage.getItem('wonq-companion-v1'));assert.equal(persisted.mrcMax.slot9,2);
+assert.match(read('wonq-grimoire.js'),/card.dataset.mrcDisabled==='true'/);
 assert.match(read('rpg-connect.js'),/max:S\.mrcMax\?\.hp/);assert.match(read('rpg-connect.js'),/S\.baseAc\?\?13/);
 console.log('PASS: MRC adapter boot (mock DOM), migration, bounded pools, slots N1–9, rejection, neutral state, storage failure rollback, native/manual undo, projection anchors.');

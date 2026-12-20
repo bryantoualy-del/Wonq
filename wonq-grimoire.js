@@ -144,7 +144,7 @@
         const showLevel=active==='all'||active===key;
         let sectionMatches=0;
         cards.forEach(({card,name})=>{
-          card.hidden=!showLevel||!normalize(name).includes(query);
+          card.hidden=card.dataset.mrcDisabled==='true'||!showLevel||!normalize(name).includes(query);
           if(!card.hidden) sectionMatches++;
         });
         section.hidden=sectionMatches===0;
@@ -159,6 +159,7 @@
       applyFilter();
     }));
     search.addEventListener('input',applyFilter);
+    window.WonqNativeBookFilter=applyFilter;
     applyFilter();
   }
 
